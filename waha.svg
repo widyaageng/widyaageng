@@ -1,44 +1,57 @@
 <svg width="600" height="140" viewBox="0 0 600 140" xmlns="http://w3.org/2000/svg">
-  <style>
-    .bg { fill: #0d1117; }
-    .cell { fill: #161b22; }
-    .food { fill: #39d353; animation: eat 8s infinite; }
-    @keyframes eat {
-      0%, 42% { opacity: 1; }
-      45%, 95% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    .snake { fill: #a371f7; animation: move 8s linear infinite; }
-    .s1 { animation-delay: 0s; fill: #d2a8ff; }
-    .s2 { animation-delay: -0.15s; }
-    .s3 { animation-delay: -0.30s; }
-    .s4 { animation-delay: -0.45s; }
-    .s5 { animation-delay: -0.60s; }
-    @keyframes move {
-      0%   { transform: translate(40px, 30px); }
-      20%  { transform: translate(260px, 30px); }
-      30%  { transform: translate(260px, 90px); }
-      45%  { transform: translate(380px, 90px); }
-      55%  { transform: translate(380px, 50px); }
-      75%  { transform: translate(520px, 50px); }
-      85%  { transform: translate(520px, 110px); }
-      95%  { transform: translate(40px, 110px); }
-      100% { transform: translate(40px, 30px); }
-    }
-  </style>
-  <rect width="600" height="140" rx="8" class="bg" />
-  <g transform="translate(20, 15)">
-    <rect x="20" y="15" width="14" height="14" rx="2" class="cell" />
-    <rect x="140" y="15" width="14" height="14" rx="2" class="cell" />
-    <rect x="240" y="75" width="14" height="14" rx="2" class="cell" />
-    <rect x="440" y="35" width="14" height="14" rx="2" class="cell" />
-    <rect x="500" y="95" width="14" height="14" rx="2" class="cell" />
-    <rect x="100" y="95" width="14" height="14" rx="2" class="cell" />
-  </g>
-  <rect x="380" y="90" width="14" height="14" rx="2" class="food" />
-  <rect width="14" height="14" rx="3" class="snake s5" />
-  <rect width="14" height="14" rx="3" class="snake s4" />
-  <rect width="14" height="14" rx="3" class="snake s3" />
-  <rect width="14" height="14" rx="3" class="snake s2" />
-  <rect width="14" height="14" rx="3" class="snake s1" />
+  <!-- Background -->
+  <rect width="600" height="140" rx="8" fill="#0d1117" />
+
+  <!-- Decorative Grid Dots -->
+  <rect x="40" y="30" width="14" height="14" rx="2" fill="#161b22" />
+  <rect x="160" y="30" width="14" height="14" rx="2" fill="#161b22" />
+  <rect x="260" y="90" width="14" height="14" rx="2" fill="#161b22" />
+  <rect x="460" y="50" width="14" height="14" rx="2" fill="#161b22" />
+  <rect x="520" y="110" width="14" height="14" rx="2" fill="#161b22" />
+  <rect x="120" y="110" width="14" height="14" rx="2" fill="#161b22" />
+
+  <!-- Target Food (disappears when eaten) -->
+  <rect x="380" y="90" width="14" height="14" rx="2" fill="#39d353">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.44;0.46;0.95;1" dur="8s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Snake Segment 5 (Tail) -->
+  <rect width="14" height="14" rx="3" fill="#a371f7">
+    <animateTransform attributeName="transform" type="translate"
+      values="40 30; 260 30; 260 90; 380 90; 380 50; 520 50; 520 110; 40 110; 40 30"
+      keyTimes="0; 0.2; 0.3; 0.45; 0.55; 0.75; 0.85; 0.95; 1"
+      dur="8s" begin="-0.6s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Snake Segment 4 -->
+  <rect width="14" height="14" rx="3" fill="#a371f7">
+    <animateTransform attributeName="transform" type="translate"
+      values="40 30; 260 30; 260 90; 380 90; 380 50; 520 50; 520 110; 40 110; 40 30"
+      keyTimes="0; 0.2; 0.3; 0.45; 0.55; 0.75; 0.85; 0.95; 1"
+      dur="8s" begin="-0.45s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Snake Segment 3 -->
+  <rect width="14" height="14" rx="3" fill="#a371f7">
+    <animateTransform attributeName="transform" type="translate"
+      values="40 30; 260 30; 260 90; 380 90; 380 50; 520 50; 520 110; 40 110; 40 30"
+      keyTimes="0; 0.2; 0.3; 0.45; 0.55; 0.75; 0.85; 0.95; 1"
+      dur="8s" begin="-0.3s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Snake Segment 2 -->
+  <rect width="14" height="14" rx="3" fill="#a371f7">
+    <animateTransform attributeName="transform" type="translate"
+      values="40 30; 260 30; 260 90; 380 90; 380 50; 520 50; 520 110; 40 110; 40 30"
+      keyTimes="0; 0.2; 0.3; 0.45; 0.55; 0.75; 0.85; 0.95; 1"
+      dur="8s" begin="-0.15s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Snake Segment 1 (Head) -->
+  <rect width="14" height="14" rx="3" fill="#d2a8ff">
+    <animateTransform attributeName="transform" type="translate"
+      values="40 30; 260 30; 260 90; 380 90; 380 50; 520 50; 520 110; 40 110; 40 30"
+      keyTimes="0; 0.2; 0.3; 0.45; 0.55; 0.75; 0.85; 0.95; 1"
+      dur="8s" begin="0s" repeatCount="indefinite" />
+  </rect>
 </svg>
