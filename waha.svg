@@ -1,0 +1,58 @@
+<svg width="600" height="140" viewBox="0 0 600 140" xmlns="http://w3.org">
+  <style>
+    .bg { fill: #0d1117; rx: 8; }
+    .cell { fill: #161b22; rx: 2; }
+    
+    /* Food animation: disappears when the snake passes over it */
+    .food { fill: #39d353; rx: 2; animation: eat 8s infinite; }
+    @keyframes eat {
+      0%, 42% { opacity: 1; transform: scale(1); }
+      45%, 95% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Snake segments with staggered animation delays */
+    .snake { fill: #a371f7; rx: 3; animation: move 8s linear infinite; }
+    .s1 { animation-delay: 0s; fill: #d2a8ff; } /* Head */
+    .s2 { animation-delay: -0.15s; }
+    .s3 { animation-delay: -0.30s; }
+    .s4 { animation-delay: -0.45s; }
+    .s5 { animation-delay: -0.60s; }
+
+    /* Path coordinates for the snake loop */
+    @keyframes move {
+      0%   { transform: translate(40px, 30px); }
+      20%  { transform: translate(260px, 30px); }
+      30%  { transform: translate(260px, 90px); }
+      45%  { transform: translate(380px, 90px); } /* Eats food here */
+      55%  { transform: translate(380px, 50px); }
+      75%  { transform: translate(520px, 50px); }
+      85%  { transform: translate(520px, 110px); }
+      95%  { transform: translate(40px, 110px); }
+      100% { transform: translate(40px, 30px); }
+    }
+  </style>
+
+  <!-- Background -->
+  <rect width="600" height="140" class="bg" />
+
+  <!-- Decorative Grid Dots (GitHub Contribution Style) -->
+  <g transform="translate(20, 15)">
+    <rect x="20" y="15" width="14" height="14" class="cell" />
+    <rect x="140" y="15" width="14" height="14" class="cell" />
+    <rect x="240" y="75" width="14" height="14" class="cell" />
+    <rect x="440" y="35" width="14" height="14" class="cell" />
+    <rect x="500" y="95" width="14" height="14" class="cell" />
+    <rect x="100" y="95" width="14" height="14" class="cell" />
+  </g>
+
+  <!-- Target Food -->
+  <rect x="380" y="90" width="14" height="14" class="food" />
+
+  <!-- Animated Snake Body -->
+  <rect width="14" height="14" class="snake s5" />
+  <rect width="14" height="14" class="snake s4" />
+  <rect width="14" height="14" class="snake s3" />
+  <rect width="14" height="14" class="snake s2" />
+  <rect width="14" height="14" class="snake s1" />
+</svg>
